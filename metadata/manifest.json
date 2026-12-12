@@ -1,0 +1,21 @@
+{
+  "id": "CFG-0601.001",
+  "name": "nftables-baseline",
+  "submodule_dir": "submodules/CFG-0601.001-nftables-baseline",
+  "repository": "https://github.com/Kdacones94/CFG-0601.001-nftables-baseline.git",
+  "superproject": "https://github.com/Kdacones94/Debian-Systemd-Example-Services.git",
+  "category": "Firewall & Packet Filter",
+  "action": "Configure",
+  "subsystem": "06",
+  "task": "01",
+  "variant": "001",
+  "dependencies": [
+    "nftables",
+    "systemd",
+    "coreutils",
+    "grep"
+  ],
+  "os": "Debian 13 (Trixie)",
+  "version": "1.0.0",
+  "safe_dry_run": true
+}

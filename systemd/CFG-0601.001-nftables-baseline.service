@@ -1,0 +1,22 @@
+[Unit]
+Description=CFG-0601.001 Idempotently validates, persists, and audits a baseline default-drop nftables ruleset.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+SyslogIdentifier=CFG-0601.001
+EnvironmentFile=-/etc/default/CFG-0601.001-nftables-baseline
+ExecStart=/usr/local/sbin/CFG-0601.001-nftables-baseline.sh
+User=root
+Group=root
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/nftables.conf /var/log/CFG-0601.001 /var/lib/CFG-0601.001
+NoNewPrivileges=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target
