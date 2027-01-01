@@ -7,12 +7,13 @@
 # Description: Idempotently validates, persists, and audits a baseline default-drop nftables ruleset.
 # Safe-DryRun: Yes (--dry-run supported)
 
-set -euo pipefail
+set -Eeuo pipefail
 IFS=$'\n\t'
 
 # --- Readonly Variables ---
 readonly SCRIPT_ID="CFG-0601.001"
 readonly ENV_FILE="/etc/default/CFG-0601.001-nftables-baseline"
+# shellcheck disable=SC2034 # Metadata constant retained for package inventory
 readonly REQUIRED_PACKAGES=(nftables systemd coreutils grep)
 
 # --- Global Variables ---
